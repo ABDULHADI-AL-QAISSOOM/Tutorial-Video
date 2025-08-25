@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guidde Video — Clean Embed Page</title>
+  <meta name="description" content="A clean, minimal page embedding a Guidde video." />
+  <style>
+    :root{
+      --bg: #0f0f12;
+      --panel: #16171c;
+      --text: #e9eef3;
+      --muted: #9aa4af;
+      --accent: #6ea8fe;
+      --ring: 0 0 0 8px color-mix(in oklab, var(--accent) 20%, transparent);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: radial-gradient(1200px 1200px at 80% -10%, #1a1b22 0%, #101115 60%, #0d0e12 100%),
+                  var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      line-height: 1.5;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Page layout */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+      display: grid;
+      gap: 22px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6ea8fe, #9b8bff 60%, #f58bff);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18), 0 10px 30px rgba(110,168,254,0.25);
+      flex: 0 0 40px;
+    }
+    .title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid #2a2d36;
+      background: linear-gradient(180deg, #1a1c22, #14161a);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform .08s ease, border-color .15s ease, background .15s ease, box-shadow .2s ease;
+    }
+    .btn:hover {
+      border-color: #3a3e49;
+      transform: translateY(-1px);
+    }
+    .btn.primary {
+      background: linear-gradient(180deg, #2a60ff, #234de6);
+      border-color: #2850ff;
+      box-shadow: 0 8px 24px rgba(57, 111, 255, 0.35);
+    }
+    .btn.primary:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 10px 28px rgba(57,111,255,0.45);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 8px 0 6px;
+    }
+    .hero h1 {
+      font-size: clamp(22px, 4vw, 34px);
+      margin: 0 0 8px;
+      letter-spacing: 0.2px;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    /* Video card with responsive 16:9 iframe */
+    .card {
+      background: linear-gradient(180deg, color-mix(in oklab, #1b1e25 90%, black), #121318);
+      border: 1px solid #242733;
+      border-radius: var(--radius);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,0.04) inset,
+        0 20px 60px rgba(0,0,0,0.45);
+      overflow: clip;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid #1f2330;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    }
+    .card-header .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: .2px;
+    }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #36d399;
+      box-shadow: 0 0 0 6px rgba(54,211,153,0.12);
+    }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0b0c10;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .video-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Footer */
+    footer {
+      color: var(--muted);
+      display: grid;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .foot-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .pill {
+      padding: 6px 10px;
+      border: 1px solid #2a2d36;
+      border-radius: 999px;
+      background: #15161b;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Responsive refinements */
+    @media (max-width: 520px) {
+      header { flex-direction: column; align-items: stretch; }
+      .actions { justify-content: space-between; }
+      .title { font-size: 16px; }
+      .btn { width: 100%; justify-content: center; }
+      .hero p { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="title">Clean Video Embed</div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="copyLinkBtn" aria-label="Copy video link">Copy Link</button>
+        <button class="btn primary" id="fullscreenBtn" aria-label="Toggle fullscreen">Fullscreen</button>
+      </div>
+    </header>
+
+    <section class="hero" aria-label="Intro">
+      <h1>Guidde Video Embed</h1>
+      <p>Below is an embedded Guidde video. The layout is responsive and mobile‑friendly.</p>
+    </section>
+
+    <section class="card" aria-label="Video player">
+      <div class="card-header">
+        <div class="label">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Now Playing</span>
+        </div>
+        <span class="pill">guidde.com</span>
+      </div>
+      <div class="video-wrap" id="videoContainer">
+        <!-- If the provider blocks framing, this will require their official embed code. -->
+        <iframe
+          src="https://embed.app.guidde.com/playbooks/ofAmuGkqgWwdhDA4mWzTDx"
+          title="Guidde Video"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot-row">
+        <div class="pill">Responsive • 16:9 • Dark UI</div>
+        <div>© <span id="year"></span> Your Company</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Copy video link
+    const link = "https://embed.app.guidde.com/playbooks/ofAmuGkqgWwdhDA4mWzTDx";
+    document.getElementById('copyLinkBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(link);
+        toast('Link copied!');
+      } catch (e) {
+        toast('Copy failed. Tap/press to copy.', true);
+      }
+    });
+
+    // Fullscreen container (for better mobile fit)
+    const container = document.getElementById('videoContainer');
+    const fsBtn = document.getElementById('fullscreenBtn');
+    fsBtn.addEventListener('click', () => {
+      const el = container;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+      if (document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement) {
+        exit && exit.call(document);
+      } else {
+        req && req.call(el);
+      }
+    });
+
+    // Tiny toast
+    function toast(msg, sticky = false) {
+      const t = document.createElement('div');
+      t.textContent = msg;
+      Object.assign(t.style, {
+        position: 'fixed',
+        left: '50%',
+        bottom: '18px',
+        transform: 'translateX(-50%)',
+        background: 'rgba(15,16,22,0.92)',
+        color: '#e9eef3',
+        border: '1px solid #2a2d36',
+        padding: '10px 14px',
+        borderRadius: '10px',
+        fontSize: '14px',
+        boxShadow: '0 12px 30px rgba(0,0,0,0.45)',
+        zIndex: 9999,
+        backdropFilter: 'saturate(140%) blur(6px)'
+      });
+      document.body.appendChild(t);
+      if (!sticky) setTimeout(() => t.remove(), 1600);
+      else t.addEventListener('click', () => t.remove());
+    }
+  </script>
+</body>
+</html>
